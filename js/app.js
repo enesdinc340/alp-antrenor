@@ -323,12 +323,20 @@ import { makePdf, fileName } from './pdf.js';
     try {
       await pdfReady();
       store.upsertClient(state.profile, state.program);
-      (await makePdf(state.program, settings)).download(fileName(state.program));
-      toast('PDF indirildi.');
+      const pdf = await makePdf(state.program, settings);
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl) {
+        const blob = await new Promise(res => pdf.getBlob(res));
+        try { await dl.save({ filename: fileName(state.program), data: blob }); toast('PDF kaydedildi.'); }
+        catch (err) { if (err && err.code !== 'declined') toast('PDF kaydedilemedi: ' + (err.message || err.code)); }
+      } else {
+        pdf.download(fileName(state.program));
+        toast('PDF indirildi.');
+      }
     } catch (err) { console.error(err); toast('PDF oluşturulamadı: ' + err.message); }
     b.disabled = false; b.textContent = t;
   });
-  if (navigator.canShare && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] })) {
+  if (!window.claude && navigator.canShare && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] })) {
     const sb = $('#sharePdf'); sb.hidden = false;
     sb.addEventListener('click', async () => {
       sb.disabled = true;
@@ -438,9 +446,23 @@ import { makePdf, fileName } from './pdf.js';
   sf.accent.addEventListener('input', renderLogoPreview);
   $('#logoFile').addEventListener('change', (e) => {
     const file = e.target.files[0]; if (!file) return;
-    if (file.size > 1.5 * 1024 * 1024) { toast('Logo dosyası 1,5 MB\'tan küçük olmalı.'); return; }
+    if (file.size > 8 * 1024 * 1024) { toast('Logo dosyası 8 MB\'tan küçük olmalı.'); return; }
     const fr = new FileReader();
-    fr.onload = () => { logoDraft = { type: file.type, data: fr.result }; renderLogoPreview(); toast('Logo seçildi. Kaydetmeyi unutma.'); };
+    fr.onload = () => {
+      const done = (data) => { logoDraft = { type: file.type, data }; renderLogoPreview(); toast('Logo seçildi. Kaydetmeyi unutma.'); };
+      if (file.type === 'image/svg+xml' && fr.result.length < 180000) return done(fr.result);
+      // Büyük resimleri 400 px PNG'ye küçült (bulutta saklanabilsin)
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 400 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        done(c.toDataURL('image/png'));
+      };
+      img.onerror = () => toast('Logo okunamadı.');
+      img.src = fr.result;
+    };
     fr.readAsDataURL(file);
   });
   $('#logoReset').addEventListener('click', () => { logoDraft = null; $('#logoFile').value = ''; renderLogoPreview(); });
@@ -484,5 +506,15 @@ import { makePdf, fileName } from './pdf.js';
   const draft = store.getDraft();
   if (draft && draft.profile && draft.profile.name) fillForm(draft.profile);
   syncWork();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  store.onCloudError((e) => toast('Bulut kaydı başarısız: ' + ((e && e.message) || 'bilinmeyen hata')));
+  store.init().then((mode) => {
+    settings = store.getSettings();
+    applyBrand();
+    $('#storageNote').textContent = mode === 'cloud'
+      ? 'Veriler claude.ai hesabındaki sana özel alanda saklanıyor; telefon ve bilgisayarda otomatik aynı. Yine de ara ara yedek almak iyi olur.'
+      : 'Veriler bu cihazın tarayıcısında saklanır. Telefon ile bilgisayar arasında taşımak ya da yedeklemek için yedek dosyası kullan.';
+    if ($('#view-clients').classList.contains('on')) renderClients();
+    if ($('#view-settings').classList.contains('on')) fillSettings();
+  });
+  if (!window.claude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
