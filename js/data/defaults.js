@@ -1,0 +1,61 @@
+// Uygulamanın ilk açılıştaki ayarları. Hepsi "Ayarlar" panelinden değiştirilebilir.
+
+export const DEFAULT_SETTINGS = {
+  brand: 'Alp Antrenör',
+  slogan: 'Kişiye özel antrenman ve beslenme',
+  coachName: 'Alp',
+  instagram: '',
+  phone: '',
+  whatsapp: '',
+  email: '',
+  website: '',
+  accent: '#E8442E',
+  logo: null,            // { type: 'svg' | 'image', data: '...' } — boşsa otomatik logo
+  discountCode: '',
+  storeName: 'Protein Ocean',
+  supplements: [
+    // kind: mikro | supplement ; rule: motorun ne zaman ekleyeceği
+    { id: 'vitc', kind: 'mikro', name: 'C vitamini', time: 'Sabah aç karna', dose: '1 tablet (500–1000 mg)', link: 'https://proteinocean.com/esterc', rule: 'always', active: true },
+    { id: 'd3', kind: 'mikro', name: 'D3 vitamini', time: 'Kahvaltıdan sonra', dose: '1 kapsül (1000–2000 IU)', link: 'https://proteinocean.com/flava-vitamin-d3', rule: 'always', active: true },
+    { id: 'k2', kind: 'mikro', name: 'K2 vitamini', time: 'Kahvaltıdan sonra (D3 ile)', dose: '1 kapsül', link: 'https://proteinocean.com/vitamin-k2', rule: 'always', active: true },
+    { id: 'omega3', kind: 'mikro', name: 'Omega-3', time: 'Kahvaltıdan sonra', dose: '1–2 kapsül (≈1 g EPA+DHA)', link: 'https://proteinocean.com/flava-omega3', rule: 'always', active: true },
+    { id: 'multi', kind: 'mikro', name: 'Multivitamin', time: 'Öğle yemeğinden sonra', dose: '1 tablet', link: 'https://proteinocean.com/multivitamin', rule: 'beginner', active: true },
+    { id: 'zma', kind: 'mikro', name: 'ZMA (çinko + magnezyum)', time: 'Uyumadan 30 dk önce, aç karna', dose: '1 porsiyon', link: 'https://proteinocean.com/zma', rule: 'male', active: true },
+    { id: 'mag', kind: 'mikro', name: 'Magnezyum bisglisinat', time: 'Uyumadan 30 dk önce', dose: '1 porsiyon', link: 'https://proteinocean.com/mag-bisglisinate', rule: 'female', active: true },
+    { id: 'whey', kind: 'supplement', name: 'Whey protein', time: 'İdmandan hemen sonra', dose: '1 ölçek (≈30 g)', link: 'https://proteinocean.com/whey-protein', rule: 'whey', active: true },
+    { id: 'creatine', kind: 'supplement', name: 'Kreatin monohidrat', time: 'Her gün aynı saatte (off günleri dahil)', dose: '5 g, bol suyla', link: 'https://proteinocean.com/creatine', rule: 'creatine', active: true },
+    { id: 'caffeine', kind: 'supplement', name: 'Kafein / termojenik (burner)', time: 'İdmandan 30 dk önce', dose: '1 porsiyon (ilk hafta yarım)', link: 'https://proteinocean.com/burner', rule: 'stimulant', active: true },
+    { id: 'detox', kind: 'supplement', name: 'Green detox (yeşil karışım)', time: 'Sabah aç karna', dose: '1 porsiyon', link: 'https://proteinocean.com/green-detox', rule: 'fatloss', active: false },
+  ],
+  extras: [
+    { name: 'Rice cream', link: 'https://proteinocean.com/cream-of-rice' },
+    { name: 'Düşük kalorili soslar', link: 'https://proteinocean.com/sos-paketi' },
+  ],
+  nutritionRules: [
+    'Öğünler çiğ hâlde, hassas tartıyla tartılır. Örneğin 50 g pirinç yazan yerde pirinç pişmeden tartılır.',
+    'Pişirme yöntemi haşlama, fırın, ızgara ya da buharda. Kızartma kesinlikle yok.',
+    'Yağ tercihi zeytinyağı. Salatalarda zeytinyağı, limon ve sirke kullanılabilir.',
+    'Yemek sırasında ve hemen sonrasında çay ya da su içme; 1 saat sonra tüketebilirsin.',
+    'Yemekleri bir gün önceden ya da sabahtan hazırlayıp kaplarda yanında taşı. Dışarıda olduğun günler de dahil.',
+    'Fast-food, paket gıda, şekerli ve gazlı içecekler bu programda yok.',
+    'Şeker kullanılmaz. Kahve sade içilir: Türk kahvesi, americano ya da filtre kahve.',
+    'Tuzu az kullan; tercihen kaya ya da Himalaya tuzu.',
+  ],
+  importantNotes: [
+    'Her öğünün fotoğrafını WhatsApp\'tan gönder, birlikte kontrol edelim.',
+    'Yazılı besinler dışında tüketim yapılmayacak.',
+    'Bu ay cheat day (ödül öğünü) yok.',
+    'Spor öncesi öğünü asla atlama; idmana aç ya da eksik beslenmiş gitme.',
+    'İdmandan sonra öğüne başlamadan önce en az 30 dakika geçmeli.',
+    'Kahvaltıyı mutlaka yap.',
+  ],
+  trainingRules: [
+    'Her idmana 5–10 dakika hafif kardiyo ve hareket edeceğin bölgeye özel ısınma setleriyle başla.',
+    'Ağırlıkları formu bozmayacak en yüksek kiloda seç: yazılı tekrarı doğru formda zor tamamlayabileceğin ağırlık.',
+    'Hareketleri hissederek, kontrollü tempoda yap. İndirme (negatif) fazı 2–3 saniye sürsün.',
+    'Her idman sonunda 5–10 dakika esneme yap.',
+    'İdman sırasında telefondan ve sohbetten uzak dur; set aralarına sadık kal.',
+    'Hissiyatını alamadığın ya da yanlış yaptığını düşündüğün hareketi video çekip bana gönder.',
+    'Kas-beyin bağlantısını hafife alma: çalıştığın bölgeye odaklan.',
+  ],
+};

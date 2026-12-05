@@ -1,0 +1,11 @@
+{
+  "name": "alp-antrenor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kişiye özel antrenman ve beslenme programı + PDF oluşturucu",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve -l 8080 ."
+  }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181d">
+<meta name="robots" content="noindex, nofollow">
+<title>Alp Antrenör</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="favicon" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span id="brandLogo" class="brand-logo"></span><span><b id="brandName">Alp Antrenör</b><small id="brandSlogan"></small></span></div>
+  <nav class="tabs" aria-label="Bölümler">
+    <button data-view="new" class="on">Yeni program</button>
+    <button data-view="clients">Danışanlar</button>
+    <button data-view="settings">Ayarlar</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ YENİ PROGRAM: FORM ============ -->
+  <section id="view-new" class="view on">
+    <form id="profileForm" class="form" autocomplete="off" novalidate>
+      <div class="form-head">
+        <h1 id="formTitle">Yeni danışan</h1>
+        <p class="lead">Bilgileri gir, program otomatik hazırlansın. PDF'ten önce her şeyi düzenleyebilirsin.</p>
+      </div>
+
+      <fieldset>
+        <legend>Kişi</legend>
+        <div class="grid">
+          <label class="span2">Ad soyad<input name="name" required placeholder="Örn. Mehmet Yılmaz"></label>
+          <label>Cinsiyet
+            <select name="gender"><option value="erkek">Erkek</option><option value="kadin">Kadın</option></select>
+          </label>
+          <label>Yaş<input name="age" type="number" inputmode="numeric" min="14" max="90" required></label>
+          <label>Boy (cm)<input name="height" type="number" inputmode="numeric" min="130" max="230" required></label>
+          <label>Kilo (kg)<input name="weight" type="number" inputmode="decimal" step="0.1" min="35" max="250" required></label>
+          <label><span>Yağ oranı (%) <span class="opt">isteğe bağlı</span></span><input name="bodyFat" type="number" inputmode="decimal" step="0.1" min="3" max="60"></label>
+          <label>Program ayı<input name="month" type="number" inputmode="numeric" min="1" max="60" value="1"></label>
+          <label>Başlangıç tarihi<input name="startDate" type="date"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hedef ve seviye</legend>
+        <div class="seg" role="radiogroup" aria-label="Hedef">
+          <label><input type="radio" name="goal" value="yag" checked><span>Yağ yakımı</span></label>
+          <label><input type="radio" name="goal" value="kas"><span>Kas kazanımı</span></label>
+          <label><input type="radio" name="goal" value="rekomp"><span>Sıkılaşma</span></label>
+          <label><input type="radio" name="goal" value="koru"><span>Formu koruma</span></label>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Seviye">
+          <label><input type="radio" name="level" value="1"><span>Başlangıç</span></label>
+          <label><input type="radio" name="level" value="2" checked><span>Orta</span></label>
+          <label><input type="radio" name="level" value="3"><span>İleri</span></label>
+        </div>
+        <div class="grid">
+          <label>Haftada idman günü
+            <select name="days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+          </label>
+          <label>Nerede çalışacak
+            <select name="location"><option value="salon">Spor salonu</option><option value="ev">Ev (dambıl / bant)</option></select>
+          </label>
+          <label>İdman saati<input name="trainTime" type="time" value="18:30" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Günlük düzen</legend>
+        <div class="grid">
+          <label>Uyanma saati<input name="wake" type="time" value="07:00" required></label>
+          <label>Uyuma saati<input name="sleep" type="time" value="23:30" required></label>
+          <label class="check span2"><input type="checkbox" name="works" checked> Çalışıyor / okula gidiyor</label>
+          <label class="work">İş başlangıç<input name="workStart" type="time" value="09:00"></label>
+          <label class="work">İş bitiş<input name="workEnd" type="time" value="18:00"></label>
+          <label class="work span2">İşin tipi
+            <select name="jobType"><option value="masa">Masa başı</option><option value="ayakta">Ayakta / hareketli</option><option value="agir">Ağır fiziksel iş</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Beslenme</legend>
+        <div class="grid">
+          <label>Beslenme tercihi
+            <select name="diet"><option value="normal">Normal</option><option value="vejetaryen">Vejetaryen</option></select>
+          </label>
+        </div>
+        <p class="sub">Alerji / intolerans</p>
+        <div class="chips" data-group="allergies">
+          <label><input type="checkbox" value="laktoz"><span>Laktoz</span></label>
+          <label><input type="checkbox" value="gluten"><span>Gluten</span></label>
+          <label><input type="checkbox" value="yumurta"><span>Yumurta</span></label>
+          <label><input type="checkbox" value="kuruyemis"><span>Kuruyemiş</span></label>
+          <label><input type="checkbox" value="balik"><span>Balık</span></label>
+        </div>
+        <p class="sub">Sevmediği / yemediği besinler</p>
+        <div class="chips" data-group="dislikes" id="dislikeChips"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sağlık</legend>
+        <p class="sub">Sağlık durumu (seçilirse uyarıcı takviyeler eklenmez ve sana uyarı çıkar)</p>
+        <div class="chips" data-group="health" id="healthChips"></div>
+        <p class="sub">Sakatlık / ağrı (riskli hareketler çıkarılır)</p>
+        <div class="chips" data-group="injuries">
+          <label><input type="checkbox" value="bel"><span>Bel</span></label>
+          <label><input type="checkbox" value="diz"><span>Diz</span></label>
+          <label><input type="checkbox" value="omuz"><span>Omuz</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Danışana not <span class="opt">isteğe bağlı, PDF'in ilk sayfasında çıkar</span></legend>
+        <textarea name="coachNote" rows="3" placeholder="Örn. Bu ay hedefimiz 3 kilo yağ kaybı. Disiplin her şeydir!"></textarea>
+      </fieldset>
+
+      <div class="actions sticky">
+        <button type="button" class="ghost" id="resetForm">Temizle</button>
+        <button type="submit" class="primary">Programı oluştur</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ PROGRAM DÜZENLEME ============ -->
+  <section id="view-edit" class="view">
+    <div class="edit-head">
+      <button class="ghost small" id="backToForm">← Bilgilere dön</button>
+      <h1 id="editTitle">Program</h1>
+      <p class="lead">Her alanı düzenleyebilirsin. Değişiklikler otomatik kaydedilir.</p>
+    </div>
+    <div id="warnings"></div>
+    <div id="stats" class="stats"></div>
+    <div id="editor"></div>
+    <div class="actions sticky">
+      <button type="button" class="ghost" id="regen" title="Bilgilerden yeniden hesapla">Yenile</button>
+      <button type="button" class="ghost" id="sharePdf" hidden>Paylaş</button>
+      <button type="button" class="primary" id="downloadPdf">PDF indir</button>
+    </div>
+  </section>
+
+  <!-- ============ DANIŞANLAR ============ -->
+  <section id="view-clients" class="view">
+    <div class="form-head">
+      <h1>Danışanlar</h1>
+      <p class="lead">Kaydettiğin danışanlar ve programları. "Sonraki ay" ile bir sonraki ayın programını önceki bilgilerden başlatırsın.</p>
+    </div>
+    <input id="clientSearch" class="search" type="search" placeholder="Danışan ara">
+    <div id="clientList"></div>
+  </section>
+
+  <!-- ============ AYARLAR ============ -->
+  <section id="view-settings" class="view">
+    <div class="form-head">
+      <h1>Ayarlar</h1>
+      <p class="lead">Marka, logo, iletişim, takviye listesi ve PDF'te çıkan sabit notlar.</p>
+    </div>
+    <form id="settingsForm" class="form" novalidate>
+      <fieldset>
+        <legend>Marka</legend>
+        <div class="logo-edit">
+          <div id="logoPreview" class="logo-preview"></div>
+          <div>
+            <label class="file">Logo yükle (PNG, JPG ya da SVG)<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+            <button type="button" class="ghost small" id="logoReset">Otomatik logoya dön</button>
+            <p class="hint">Logo yüklemezsen marka adının baş harflerinden otomatik logo oluşur.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <label class="span2">Marka adı<input name="brand"></label>
+          <label class="span2">Slogan<input name="slogan"></label>
+          <label>Antrenör adı<input name="coachName"></label>
+          <label>Ana renk<input name="accent" type="color"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>İletişim (PDF'in alt kısmında çıkar)</legend>
+        <div class="grid">
+          <label>Instagram kullanıcı adı<input name="instagram" placeholder="alpantrenor"></label>
+          <label>WhatsApp<input name="whatsapp" inputmode="tel" placeholder="+90 5xx xxx xx xx"></label>
+          <label>E-posta<input name="email" type="email"></label>
+          <label>Web sitesi<input name="website"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Takviyeler</legend>
+        <div class="grid">
+          <label>Mağaza adı<input name="storeName"></label>
+          <label>İndirim kodu<input name="discountCode" placeholder="Boş bırakılırsa PDF'te çıkmaz"></label>
+        </div>
+        <p class="hint">"Ne zaman eklenir" kuralı motorun bu ürünü hangi danışana koyacağını belirler. "Her zaman (elle)" seçersen her programa eklenir.</p>
+        <div id="suppEditor"></div>
+        <button type="button" class="ghost small" id="addSupp">+ Ürün ekle</button>
+        <p class="sub">Ek ürünler (rice cream, sos vb.) — her satıra: Ad | link</p>
+        <textarea name="extras" rows="3"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>PDF'teki sabit metinler <span class="opt">her satır bir madde</span></legend>
+        <label>Beslenme kuralları<textarea name="nutritionRules" rows="7"></textarea></label>
+        <label>Önemli notlar<textarea name="importantNotes" rows="6"></textarea></label>
+        <label>Antrenman kuralları<textarea name="trainingRules" rows="7"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Yedek</legend>
+        <p class="hint">Veriler bu cihazın tarayıcısında saklanır. Telefon ile bilgisayar arasında taşımak ya da yedeklemek için yedek dosyası kullan.</p>
+        <div class="row">
+          <button type="button" class="ghost" id="exportBtn">Yedek indir</button>
+          <label class="ghost btn">Yedek yükle<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+          <button type="button" class="ghost danger" id="resetSettings">Ayarları sıfırla</button>
+        </div>
+      </fieldset>
+      <div class="actions sticky">
+        <span class="saved" id="savedNote" aria-live="polite"></span>
+        <button type="submit" class="primary">Ayarları kaydet</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/pdfmake.min.js" defer></script>
+<script src="vendor/vfs_fonts.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
