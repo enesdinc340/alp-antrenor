@@ -25,12 +25,15 @@ Sunucu ve veritabanı yok, tamamen ücretsiz. Danışan bilgileri sadece kulland
 | İdman | 2 gün tüm vücut · 3 gün tüm vücut ya da itiş/çekiş/bacak · 4 gün üst/alt · 5–6 gün itiş/çekiş/bacak |
 | Güvenlik | Sakatlıkta riskli hareketler çıkar. Sağlık sorunu, 18 yaş altı ya da hamilelikte uyarıcı takviyeler eklenmez ve ekranda uyarı çıkar |
 
-## Yayınlama (ücretsiz)
+## Yayınlama (ücretsiz, giriş gerektirmez)
 
-Site tamamen statik (HTML + JS). İki ücretsiz yol var:
+Site tamamen statik (HTML + JS); GitHub Pages ile ücretsiz yayınlanır:
 
-1. **GitHub Pages:** Repoyu herkese açık yap (Settings → General → Change visibility). Settings → Pages → Source: **GitHub Actions** seç. Her `main` güncellemesinde test edilip yayınlanır. Kodda kişisel veri yok; danışan bilgileri sadece senin tarayıcında.
-2. **Netlify / Cloudflare Pages:** Ücretsiz hesap aç, bu repoyu bağla. Build komutu boş, yayın klasörü `/`. Repo gizli kalabilir.
+1. Repo → **Settings → General** → en altta **Change visibility → Public**.
+2. Repo → **Settings → Pages** → **Source: Deploy from a branch**, **Branch: main**, klasör **/ (root)** → **Save**.
+3. 1–2 dakika sonra site şu adreste açılır: **https://enesdinc340.github.io/alp-antrenor/**
+
+Bu linki açan herkes giriş yapmadan kullanabilir. Her kişinin danışanları ve ayarları kendi cihazının tarayıcısında saklanır; kimse başkasının verisini göremez. Kodda kişisel veri yok.
 
 Telefonda siteyi açıp **Ana ekrana ekle** dersen uygulama gibi açılır.
 
